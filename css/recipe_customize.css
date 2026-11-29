@@ -1,0 +1,120 @@
+/* ==========================================================================
+   Styles ONLY for the Ingredient & Prep Customization page.
+   This page also reuses these classes from recipe_scaler.css:
+   .back-link, .not-found, .scaler-card, .scaler-btn, .servings-text,
+   .servings-error, .ingredient-list, .ingredient-item, .overlay, .overlay-box
+   ========================================================================== */
+
+/* ==========================================================================
+   1. Main Customization Card & Heading
+   ========================================================================== */
+.customize-card {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.5rem;
+}
+
+.customize-heading {
+  font-size: 1.6rem;
+  margin-bottom: 1rem;
+}
+
+/* ==========================================================================
+   2. Recipe Photo, Name and Cuisine at the top of the card
+   ========================================================================== */
+.customize-top {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.customize-img {
+  width: 110px;
+  height: 110px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background-color: var(--tint);
+}
+
+.customize-title {
+  margin: 0 0 0.4rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* ==========================================================================
+   3. Section Headings & Scrollable Ingredient List
+   ========================================================================== */
+.section-heading {
+  margin: 1.25rem 0 0.5rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* The list scrolls inside its own box when there are many ingredients */
+.customize-list {
+  max-height: 240px;
+  overflow-y: auto;
+  padding: 0 0.9rem;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+/* The extra item (for example Naan) is highlighted with the tint colour */
+.extra-item {
+  margin: 0 -0.9rem;
+  padding-left: 0.9rem;
+  padding-right: 0.9rem;
+  background-color: var(--tint);
+}
+
+/* ==========================================================================
+   4. Customization Options (checkbox and spicy level)
+   ========================================================================== */
+.option-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 0;
+}
+
+.option-row input[type="checkbox"] {
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: var(--accent);
+}
+
+.option-label {
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.spice-select {
+  max-width: 180px;
+}
+
+.option-hint {
+  margin: 0.25rem 0 0;
+  font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   5. Responsive Adjustments (Mobile Screens)
+   ========================================================================== */
+@media (max-width: 767px) {
+  .customize-card {
+    padding: 1rem;
+  }
+
+  .customize-img {
+    width: 80px;
+    height: 80px;
+  }
+}
