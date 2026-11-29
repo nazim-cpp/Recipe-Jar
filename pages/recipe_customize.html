@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customize Recipe | Recipe Jar</title>
+  <!-- Bootstrap 5 CSS from CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Shared Recipe Jar styles from the Browse page (colours, header, footer, buttons) -->
+  <link rel="stylesheet" href="../css/browse.css">
+  <!-- Styles from the Recipe Details page that we reuse (scaler, ingredient list, pop-up) -->
+  <link rel="stylesheet" href="../css/recipe_scaler.css">
+  <!-- Styles used only on this page -->
+  <link rel="stylesheet" href="../css/recipe_customize.css">
+</head>
+<body>
+
+  <!-- Reusable Site Header (same as the other pages) -->
+  <header class="site-header">
+    <nav class="navbar navbar-expand-md" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand brand-logo" href="../index.html">
+          <!-- White jar icon (drawn with SVG so the colour can change) -->
+          <svg width="22" height="26" viewBox="0 0 22 26" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+            <rect x="5" y="1.5" width="12" height="4" rx="1"></rect>
+            <path d="M4 8 Q4 5.5 6 5.5 H16 Q18 5.5 18 8 V22 Q18 24.5 16 24.5 H6 Q4 24.5 4 22 Z"></path>
+            <line x1="8" y1="12" x2="14" y2="12"></line>
+          </svg>
+          <span>Recipe Jar</span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+          aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto align-items-md-center mt-2 mt-md-0">
+            <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link active" href="browse.html" aria-current="page">Browse</a></li>
+            <li class="nav-item"><a class="nav-link" href="submit.html">Submit</a></li>
+            <li class="nav-item">
+              <a class="nav-link" href="saved.html">
+                Saved <span id="savedCountBadge" class="saved-badge" aria-label="Saved recipes count">0</span>
+              </a>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container py-4 py-md-5">
+    <a id="backLink" href="browse.html" class="back-link">&larr; Back to Recipe</a>
+
+    <!-- Shown only when the recipe id in the web address is wrong or missing -->
+    <section id="notFound" class="not-found text-center p-4 p-md-5 d-none">
+      <h1 class="page-title">Recipe not found</h1>
+      <p class="mb-3">We could not find that recipe. Go back to Browse and choose another one.</p>
+      <a href="browse.html" class="btn btn-accent">Browse All Recipes</a>
+    </section>
+
+    <!-- Customization card (filled in by recipe_customize.js) -->
+    <div id="customizeContent" class="row justify-content-center">
+      <div class="col-12 col-lg-8 col-xl-6">
+        <section class="customize-card" aria-label="Customize recipe">
+          <h1 class="page-title customize-heading">Customize Recipe Servings</h1>
+
+          <!-- Recipe photo, name and cuisine -->
+          <div class="customize-top">
+            <img id="recipeImage" class="customize-img" src="../images/placeholder.svg" alt="Recipe photo"
+              onerror="this.onerror=null; this.src='../images/placeholder.svg';">
+            <div>
+              <h2 id="recipeTitle" class="customize-title">Recipe</h2>
+              <span id="recipeCuisine" class="cuisine-badge d-inline-block">Cuisine</span>
+            </div>
+          </div>
+
+          <!-- Set Servings -->
+          <section class="scaler-card" aria-label="Set servings">
+            <h2 class="scaler-title">Set Servings</h2>
+            <div class="scaler-controls">
+              <button type="button" id="decreaseBtn" class="scaler-btn" aria-label="Decrease servings">&minus;</button>
+              <span id="servingsText" class="servings-text" aria-live="polite">1 Serving</span>
+              <button type="button" id="increaseBtn" class="scaler-btn" aria-label="Increase servings">+</button>
+            </div>
+            <p id="servingsError" class="servings-error d-none" role="alert"></p>
+          </section>
+
+          <!-- Scaled ingredient list (scrolls when it is long) -->
+          <h2 id="ingredientsHeading" class="section-heading">Ingredients (1 Serving)</h2>
+          <ul id="ingredientList" class="ingredient-list customize-list"></ul>
+
+          <!-- Customization options -->
+          <h2 class="section-heading">Customize</h2>
+          <div class="option-row">
+            <input type="checkbox" id="extraCheck">
+            <label for="extraCheck" id="extraLabel">Add extra</label>
+          </div>
+          <div class="option-row">
+            <label for="spiceSelect" class="option-label">Spicy level</label>
+            <select id="spiceSelect" class="form-select spice-select">
+              <option value="mild">Mild</option>
+              <option value="medium" selected>Medium</option>
+              <option value="hot">Hot</option>
+            </select>
+          </div>
+          <p id="spiceHint" class="option-hint"></p>
+
+          <button type="button" id="saveBtn" class="btn btn-accent w-100 mt-3 py-2">Save Scaled Recipe - 1 Serving</button>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Save confirmation pop-up -->
+  <div id="saveOverlay" class="overlay d-none" role="dialog" aria-modal="true" aria-labelledby="saveOverlayTitle">
+    <div class="overlay-box text-center">
+      <p class="overlay-check" aria-hidden="true">✔</p>
+      <h2 id="saveOverlayTitle" class="overlay-title">Saved</h2>
+      <p id="saveOverlayText" class="mb-3"></p>
+      <a id="backToRecipeLink" href="browse.html" class="btn btn-accent w-100">Back to Recipe</a>
+      <button type="button" id="keepEditingBtn" class="btn btn-clear w-100 mt-2">Keep Customizing</button>
+    </div>
+  </div>
+
+  <!-- Reusable Site Footer (same as the other pages) -->
+  <footer class="site-footer mt-auto">
+    <div class="container">
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="about.html">About Recipe Jar</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </nav>
+      <p class="footer-note">Copyright &copy; Recipe Jar</p>
+      <p class="footer-note" id="aiDisclosure">Images on this website were generated using Antigravity's built-in generate_image tool.</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle (for mobile hamburger menu) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Page Logic -->
+  <script src="../js/recipe_customize.js"></script>
+</body>
+</html>
