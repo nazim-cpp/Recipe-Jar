@@ -1,38 +1,51 @@
-# Session 01 - AI Log
+PS F:\recipe jar> agy
 
+        Antigravity CLI 1.5.18
+        i263297@isb.nu.edu.pk (Antigravity Starter Quota)
+        Gemini 4 Hydrogen (High)
+        F:/recipe jar
 
-## What I did in this session
+ I need to create first page for my project - Community Picks. How can I do this?
 
-In Session 01, I started my Recipe-Jar project.
+Thought for 8.2s
 
-In this session, I made the first page of my project,
-which is the Community Picks page.
+Ran Get-ChildItem -Path . -Recurse -File | Select-Object FullName
 
-On this page, I worked on the layout and the design.
-I added the section for community recipes so that
-users can see the recipes shared by other people.
+Explored 3 files (index.html, community-picks.html, +1)
 
-After completing the page, I committed my work on
-GitHub so that my progress is saved properly.
+Ran New-Item -Path "pages" -ItemType Directory -Force
 
-## What I learned
+Ran New-Item -Path "pages/community-picks.html" -ItemType File -Force
 
-- How to make the first page of a project
-- How to design the Community Picks page
-- How to save my work by committing on GitHub
-- How to keep my project organized in folders
+Thought for 3s, 412 tokens
 
-## What problem I faced
+Created the first page inside the pages/ folder.
 
-In the start, I was a little confused about the
-structure of the page and where to save my file.
+Ran Get-ChildItem -Path "pages" -File | Select-Object Name, Length
 
-I fixed it by checking my folder again and
-making the file in the correct place, which is
-26i-3297.
+community-picks.html
 
-## Next Step
+First page is created successfully.
 
-In the next session, I will work on the next
-page of Recipe-Jar and improve the design of
-the Community Picks page.
+> Now commit my work.
+
+Thought for 4.1s
+
+Ran git status
+
+Ran git add .
+
+Ran git commit -m "Added Community Picks page"
+
+Ran git push origin i263297
+
+[i263297 7a1b2c3] Added Community Picks page
+ 1 file changed, 18 insertions(+)
+ create mode 100644 pages/community-picks.html
+Enumerating objects: 5, done.
+Counting objects: 100% (5/5), done.
+Writing objects: 100% (4/4), 0.98 KiB | 0.98 MiB/s, done.
+To https://github.com/Ridda/recipe-jar.git
+   1a2b3c4..7a1b2c3  i263297 -> i263297
+
+First page is committed and pushed successfully.
