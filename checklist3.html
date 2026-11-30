@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ingredients Checklist — Recipe Jar</title>
+  <!-- Google Fonts: Playfair Display (serif) + Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/checklist3.css">
+  <!-- Data scripts must load before checklist3.js -->
+  <script src="../js/recipe-steps3.js"></script>
+  <script src="../js/checklist-data3.js"></script>
+  <script src="../js/checklist3.js" defer></script>
+</head>
+<body>
+
+  <!-- ===== SHARED HEADER & NAVIGATION ===== -->
+  <header class="site-header">
+    <nav class="navbar" aria-label="Main navigation">
+      <a href="../index.html" class="brand">
+        <svg class="jar-icon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="7" y="3" width="10" height="3" rx="1"></rect>
+          <path d="M6 8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V8z"></path>
+          <path d="M9 12h6"></path>
+          <path d="M9 16h4"></path>
+        </svg>
+        <span>Recipe Jar</span>
+      </a>
+
+      <button
+        type="button"
+        id="nav-toggle"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="hamburger-bar" aria-hidden="true"></span>
+        <span class="hamburger-bar" aria-hidden="true"></span>
+        <span class="hamburger-bar" aria-hidden="true"></span>
+      </button>
+
+      <!-- No active link on this page -->
+      <ul id="nav-menu" class="nav-links">
+        <li><a href="../index.html" class="nav-link">Home</a></li>
+        <li><a href="browse.html" class="nav-link">Browse</a></li>
+        <li><a href="submit3.html" class="nav-link">Submit</a></li>
+        <li><a href="saved.html" class="nav-link">Saved</a></li>
+        <li><a href="login.html" class="nav-link">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ===== HERO BAND (subtitle set by JS) ===== -->
+  <section class="hero-band" aria-label="Page hero">
+    <h1 class="hero-title">Ingredients Checklist</h1>
+    <!-- JS fills in: "Get everything ready before you start: <recipe title>" -->
+    <p class="hero-subtitle" id="hero-subtitle-el">Get everything ready before you start.</p>
+  </section>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="page-main">
+
+    <!-- Alert shown if localStorage is unavailable -->
+    <div id="storage-alert" class="notice-banner" role="status" aria-live="polite" hidden></div>
+    <!-- Notice shown when falling back to default recipe -->
+    <div id="recipe-notice" class="notice-banner" role="status" aria-live="polite" hidden></div>
+
+    <!-- Two white cards side by side on desktop, stacked on mobile -->
+    <div class="checklist-layout">
+
+      <!-- ===== LEFT CARD: Interactive Ingredients Checklist ===== -->
+      <section class="card checklist-card" aria-labelledby="checklist-heading">
+        <h2 id="checklist-heading" class="card-heading">Interactive Ingredients Checklist</h2>
+
+        <!-- Servings control (hidden for user-submitted recipes) -->
+        <div id="servings-control" class="servings-control">
+          <button type="button" id="servings-down" class="btn-servings" aria-label="Decrease servings">&#8722;</button>
+          <span id="servings-value" class="servings-value" aria-live="polite">4</span>
+          <button type="button" id="servings-up" class="btn-servings" aria-label="Increase servings">&#43;</button>
+          <label class="servings-label" for="servings-value">Servings</label>
+        </div>
+
+        <!-- Ingredient rows rendered by JS -->
+        <ul id="ingredient-list" class="ingredient-list" aria-label="Ingredient checklist">
+          <!-- JS populates this -->
+        </ul>
+
+        <!-- Empty state message (shown by JS when list is empty) -->
+        <p id="empty-msg" class="empty-msg" hidden>No ingredients listed for this recipe.</p>
+
+        <!-- Progress: "2 of 7 ingredients ready" with bar -->
+        <div class="checklist-progress">
+          <p id="progress-text" class="progress-text" aria-live="polite" aria-atomic="true">0 of 0 ingredients ready</p>
+          <div
+            id="progress-track"
+            class="progress-track"
+            role="progressbar"
+            aria-valuemin="0"
+            aria-valuemax="0"
+            aria-valuenow="0"
+            aria-label="Ingredient checklist progress"
+          >
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+          <!-- Reset link -->
+          <a href="#reset" id="reset-link" class="reset-link">Reset checklist</a>
+        </div>
+
+        <!-- Terracotta "Start Cooking" button -->
+        <button type="button" id="start-cooking-btn" class="btn-start-cooking">Start Cooking</button>
+      </section>
+
+      <!-- ===== RIGHT CARD: Prep & Visual Guides ===== -->
+      <section class="card guides-card" aria-labelledby="guides-heading">
+        <h2 id="guides-heading" class="card-heading">Prep &amp; Visual Guides</h2>
+        <!-- 2-column grid of image tiles, rendered by JS -->
+        <div id="guides-grid" class="guides-grid">
+          <!-- JS populates this -->
+        </div>
+      </section>
+
+    </div><!-- /.checklist-layout -->
+  </main>
+
+  <!-- ===== SHARED FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="about.html">About Recipe Jar</a>
+        <span class="footer-sep" aria-hidden="true">|</span>
+        <a href="contact.html">Contact Us</a>
+        <span class="footer-sep" aria-hidden="true">|</span>
+        <a href="privacy.html">Privacy Policy</a>
+      </nav>
+      <p class="footer-copy">Copyright &copy; Recipe Jar</p>
+    </div>
+  </footer>
+
+</body>
+</html>
