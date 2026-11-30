@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cooking Mode — Recipe Jar</title>
+  <!-- Google Fonts: Playfair Display (serif) + Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/cooking3.css">
+  <!-- Recipe steps data must load before cooking3.js -->
+  <script src="../js/recipe-steps3.js"></script>
+  <script src="../js/cooking3.js" defer></script>
+</head>
+<body>
+
+  <!-- ===== SHARED HEADER & NAVIGATION ===== -->
+  <header class="site-header">
+    <nav class="navbar" aria-label="Main navigation">
+      <a href="../index.html" class="brand">
+        <svg class="jar-icon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="7" y="3" width="10" height="3" rx="1"></rect>
+          <path d="M6 8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V8z"></path>
+          <path d="M9 12h6"></path>
+          <path d="M9 16h4"></path>
+        </svg>
+        <span>Recipe Jar</span>
+      </a>
+
+      <button
+        type="button"
+        id="nav-toggle"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="hamburger-bar" aria-hidden="true"></span>
+        <span class="hamburger-bar" aria-hidden="true"></span>
+        <span class="hamburger-bar" aria-hidden="true"></span>
+      </button>
+
+      <!-- No active link on this page -->
+      <ul id="nav-menu" class="nav-links">
+        <li><a href="../index.html" class="nav-link">Home</a></li>
+        <li><a href="browse.html" class="nav-link">Browse</a></li>
+        <li><a href="submit3.html" class="nav-link">Submit</a></li>
+        <li><a href="saved.html" class="nav-link">Saved</a></li>
+        <li><a href="login.html" class="nav-link">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ===== HERO BAND (title set by JS) ===== -->
+  <section class="hero-band" aria-label="Page hero">
+    <!-- JS sets: "Cooking Mode: <recipe title>" -->
+    <h1 class="hero-title" id="hero-title-el">Cooking Mode</h1>
+  </section>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="page-main">
+
+    <!-- Alert shown if localStorage is unavailable -->
+    <div id="storage-alert" class="notice-banner" role="status" aria-live="polite" hidden></div>
+    <!-- Notice shown when falling back to default recipe -->
+    <div id="recipe-notice" class="notice-banner" role="status" aria-live="polite" hidden></div>
+
+    <!-- White cooking card: two columns on desktop, one column on mobile -->
+    <div class="cooking-card">
+
+      <!-- LEFT column (desktop) / FIRST on mobile: step text -->
+      <section class="step-section" aria-labelledby="step-section-heading">
+        <h2 id="step-section-heading" class="section-heading">Step-by-Step cooking</h2>
+        <p id="step-text" class="step-text"></p>
+      </section>
+
+      <!-- RIGHT column (desktop) / SECOND on mobile: timer -->
+      <section class="timer-section" aria-label="Step countdown timer">
+        <p id="timer-display" class="timer-display" aria-live="polite">
+          <span class="timer-label">Timer: </span><span id="timer-value">00:00</span>
+        </p>
+
+        <div class="timer-controls">
+          <!-- Start: terracotta; Pause & Reset: outlined pills -->
+          <button type="button" id="start-timer-btn" class="btn-timer btn-timer-start">Start</button>
+          <button type="button" id="pause-timer-btn" class="btn-timer">Pause</button>
+          <button type="button" id="reset-timer-btn" class="btn-timer">Reset</button>
+        </div>
+
+        <!-- "Time's up!" appears here -->
+        <p id="timer-status" class="timer-status" aria-live="polite"></p>
+
+        <!-- Progress: "1 of 5 Steps" with bar (RIGHT column on desktop) -->
+        <section class="progress-section" aria-label="Cooking progress">
+          <div class="progress-header">
+            <p id="progress-text" class="progress-text" aria-live="polite"></p>
+            <a href="#restart" id="restart-link" class="restart-link">Restart</a>
+          </div>
+          <div
+            id="progress-track"
+            class="progress-track"
+            role="progressbar"
+            aria-valuemin="1"
+            aria-valuemax="5"
+            aria-valuenow="1"
+            aria-label="Recipe step progress"
+          >
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+        </section>
+      </section>
+
+      <!-- Bottom row (desktop) / Nav buttons on mobile -->
+      <div class="nav-actions">
+        <button type="button" id="prev-btn" class="btn-prev">&lt; Previous Step</button>
+        <button type="button" id="next-btn" class="btn-next">Next Step &gt;</button>
+      </div>
+
+      <!-- Shown when "Finish Cooking" is clicked on the last step -->
+      <div id="completion-banner" class="completion-banner" role="status" aria-live="polite" hidden>
+        <p class="completion-text">Recipe complete, enjoy your meal!</p>
+        <a href="../index.html" class="btn-home-link">Back to Home</a>
+      </div>
+
+    </div><!-- /.cooking-card -->
+  </main>
+
+  <!-- ===== SHARED FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="about.html">About Recipe Jar</a>
+        <span class="footer-sep" aria-hidden="true">|</span>
+        <a href="contact.html">Contact Us</a>
+        <span class="footer-sep" aria-hidden="true">|</span>
+        <a href="privacy.html">Privacy Policy</a>
+      </nav>
+      <p class="footer-copy">Copyright &copy; Recipe Jar</p>
+    </div>
+  </footer>
+
+</body>
+</html>
