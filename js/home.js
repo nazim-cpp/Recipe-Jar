@@ -228,7 +228,7 @@
 
     const viewLink = document.createElement("a");
     viewLink.className = "view-recipe-btn";
-    viewLink.href = "pages/recipe.html?id=" + encodeURIComponent(recipe.id);
+    viewLink.href = "pages/recipe_scaler.html?id=" + encodeURIComponent(recipe.id);
     viewLink.textContent = "View Recipe";
 
     body.appendChild(meta);
