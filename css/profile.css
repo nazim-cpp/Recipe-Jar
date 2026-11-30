@@ -1,0 +1,327 @@
+/* Page colour palette */
+:root {
+  --bg: #FAF7F2;            /* page background */
+  --card: #FFFFFF;          /* card surface */
+  --card-border: #E6E0D6;   /* card border */
+  --primary: #2E5A44;       /* header, headings, buttons */
+  --accent: #D96B43;        /* errors, weak strength, hints */
+  --tint: #E9EFEA;          /* avatar, preferences panel */
+  --text: #1F2933;          /* body text */
+}
+
+/* Base typography and colours */
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+/* Visible focus outline for keyboard accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Header & Navigation (copied from saved-jar.css) */
+.site-header {
+  background-color: var(--primary);
+}
+
+.brand-wordmark {
+  font-family: 'Lora', serif;
+  font-weight: 700;
+  font-size: 1.35rem;
+  color: var(--card);
+}
+
+.site-header .nav-link {
+  color: var(--card);
+  font-weight: 500;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+}
+
+.site-header .nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: var(--card);
+}
+
+.site-header .nav-link.active {
+  background-color: rgba(255, 255, 255, 0.22);
+  color: var(--card);
+  font-weight: 600;
+}
+
+/* Headings */
+.page-heading {
+  font-family: 'Lora', serif;
+  font-weight: 700;
+  font-size: 1.85rem;
+  color: var(--primary);
+}
+
+.section-subheading {
+  font-family: 'Lora', serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--primary);
+}
+
+.text-muted-jar {
+  color: var(--text);
+  opacity: 0.85;
+}
+
+/* White Rounded Card */
+.profile-card {
+  background-color: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(31, 41, 51, 0.07);
+}
+
+/* Profile Completeness Bar */
+.completeness-box {
+  border-bottom: 1px solid var(--card-border);
+}
+
+.completeness-title,
+.completeness-percent {
+  color: var(--primary);
+  font-size: 0.95rem;
+}
+
+.completeness-track {
+  height: 10px;
+  background-color: var(--tint);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.completeness-fill {
+  background-color: var(--primary);
+  border-radius: 999px;
+  width: 0%;
+  transition: width 0.25s ease;
+}
+
+/* Round Avatar Circle */
+.avatar-circle {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background-color: var(--tint);
+  border: 2px solid var(--primary);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Lora', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+/* Form Inputs & Validation States */
+.jar-input {
+  background-color: var(--card);
+  border: 1.5px solid var(--card-border);
+  color: var(--text);
+  border-radius: 8px;
+}
+
+.jar-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 0.2rem rgba(46, 90, 68, 0.16);
+}
+
+/* Valid field shows green border using --primary */
+.jar-input.is-valid {
+  border-color: var(--primary);
+  background-image: none;
+}
+
+.jar-input.is-valid:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 0.2rem rgba(46, 90, 68, 0.2);
+}
+
+/* Invalid field shows Bootstrap red border cleanly */
+.jar-input.is-invalid {
+  background-image: none;
+}
+
+.field-error {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--accent);
+  margin-top: 0.3rem;
+}
+
+.optional-tag {
+  font-weight: 400;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+/* Password Show/Hide Button */
+.btn-toggle-password {
+  background-color: var(--tint);
+  color: var(--primary);
+  border: 1.5px solid var(--card-border);
+  border-left: none;
+  font-weight: 600;
+  font-size: 0.86rem;
+}
+
+.btn-toggle-password:hover {
+  background-color: var(--primary);
+  color: var(--card);
+  border-color: var(--primary);
+}
+
+/* Password Strength Meter */
+.strength-track {
+  height: 7px;
+  background-color: var(--tint);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--card-border);
+}
+
+.strength-bar {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.strength-bar.strength-weak {
+  width: 33%;
+  background-color: var(--accent);
+}
+
+.strength-bar.strength-medium {
+  width: 67%;
+  background-color: var(--accent);
+  opacity: 0.75;
+}
+
+.strength-bar.strength-strong {
+  width: 100%;
+  background-color: var(--primary);
+}
+
+.strength-label {
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--text);
+  margin-top: 0.3rem;
+}
+
+/* Dietary Preferences Panel */
+.preferences-panel {
+  background-color: var(--tint);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+}
+
+.pref-check {
+  background-color: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  padding: 0.65rem 0.9rem 0.65rem 2.25rem;
+}
+
+.jar-checkbox {
+  border-color: var(--primary);
+  cursor: pointer;
+}
+
+.jar-checkbox:checked {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+.pref-check .form-check-label {
+  cursor: pointer;
+  font-weight: 500;
+  display: block;
+}
+
+.pref-hint {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+/* Card Bottom Action Bar */
+.card-actions-bar {
+  border-top: 1px solid var(--card-border);
+}
+
+.btn-primary-solid {
+  background-color: var(--primary);
+  color: var(--card);
+  border: 1px solid var(--primary);
+  border-radius: 999px;
+  padding: 0.55rem 1.5rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.btn-primary-solid:hover,
+.btn-primary-solid:focus {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--card);
+}
+
+/* Toast Notification */
+.jar-toast {
+  background-color: var(--primary);
+  color: var(--card);
+  border-radius: 10px;
+  border: 1px solid var(--card-border);
+}
+
+/* Shared Footer (copied from saved-jar.css) */
+.site-footer {
+  background-color: var(--primary);
+  color: var(--card);
+}
+
+.footer-links a {
+  color: var(--card);
+  text-decoration: none;
+  font-size: 0.92rem;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+.footer-note {
+  font-size: 0.8rem;
+  opacity: 0.9;
+}
+
+/* Mobile adjustments (< 768px) */
+@media (max-width: 767.98px) {
+  .page-heading {
+    font-size: 1.55rem;
+  }
+
+  .avatar-circle {
+    width: 64px;
+    height: 64px;
+    font-size: 1.35rem;
+  }
+
+  .card-actions-bar .btn-primary-solid {
+    width: 100%;
+  }
+}
